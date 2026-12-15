@@ -1,0 +1,20 @@
+/* Override kustom di atas class Bootstrap */
+body { background-color: #f5f7fa; }
+
+.sidebar {
+    min-height: calc(100vh - 56px);
+    border-right: 1px solid #dee2e6;
+}
+.sidebar .nav-link {
+    color: #333;
+    border-radius: .375rem;
+    margin: 0 .5rem .25rem;
+}
+.sidebar .nav-link:hover { background-color: #e9ecef; }
+.sidebar .nav-link.active {
+    background-color: #0d6efd;
+    color: #fff;
+    font-weight: 600;
+}
+
+.stat-card { border-width: 0 0 0 4px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
