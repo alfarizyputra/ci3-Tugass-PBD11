@@ -1,20 +1,115 @@
-/* Override kustom di atas class Bootstrap */
-body { background-color: #f5f7fa; }
+* {
+    box-sizing: border-box;
+}
 
-.sidebar {
-    min-height: calc(100vh - 56px);
-    border-right: 1px solid #dee2e6;
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f1f4fb;
+    color: #26324b;
 }
-.sidebar .nav-link {
-    color: #333;
-    border-radius: .375rem;
-    margin: 0 .5rem .25rem;
+
+.container {
+    max-width: 1200px;
+    margin: 35px auto;
+    padding: 25px;
 }
-.sidebar .nav-link:hover { background-color: #e9ecef; }
-.sidebar .nav-link.active {
-    background-color: #0d6efd;
-    color: #fff;
+
+h2, h3 {
+    color: #263b80;
+    font-weight: 700;
+}
+
+.header {
+    background: linear-gradient(120deg, #2563eb, #7c3aed);
+    color: white;
+    padding: 30px;
+    border-radius: 18px;
+    margin-bottom: 25px;
+    box-shadow: 0 8px 25px rgba(70, 70, 180, .2);
+}
+
+.header h2 {
+    color: white;
+    margin: 0 0 8px;
+}
+
+.card {
+    border: none !important;
+    border-radius: 15px !important;
+    box-shadow: 0 5px 20px rgba(30, 50, 100, .08);
+    margin-bottom: 22px;
+    overflow: hidden;
+}
+
+.card-header {
+    background: linear-gradient(120deg, #2563eb, #6366f1) !important;
+    color: white !important;
     font-weight: 600;
+    padding: 16px 20px;
+    border: none;
 }
 
-.stat-card { border-width: 0 0 0 4px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+.card-body {
+    padding: 22px;
+}
+
+.btn-primary {
+    background: linear-gradient(120deg, #2563eb, #6366f1);
+    border: none;
+}
+
+.btn-primary:hover {
+    background: #4338ca;
+}
+
+.btn-success {
+    background: #16a34a;
+    border: none;
+}
+
+.btn-danger {
+    background: #dc2626;
+    border: none;
+}
+
+.form-control, .form-select {
+    border-radius: 9px;
+    padding: 10px 12px;
+    border: 1px solid #dce2f0;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, .12);
+}
+
+.table {
+    vertical-align: middle;
+}
+
+.table thead th {
+    background: #e8edff;
+    color: #293b83;
+    padding: 14px;
+    border: none;
+}
+
+.table tbody td {
+    padding: 13px;
+}
+
+.table tbody tr:hover {
+    background: #f0f3ff;
+}
+
+.badge {
+    padding: 8px 12px;
+    border-radius: 20px;
+}
+
+footer {
+    text-align: center;
+    color: #7b8499;
+    padding: 20px;
+}

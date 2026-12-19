@@ -3,28 +3,76 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 
 class Mahasiswa_model extends CI_Model
 {
-    // Data contoh (tanpa database) agar proyek langsung jalan.
-    private $data = [
-        ['nim' => '23001', 'nama' => 'Andi',   'prodi' => 'Informatika',      'status' => 'Aktif'],
-        ['nim' => '23002', 'nama' => 'Budi',   'prodi' => 'Sistem Informasi', 'status' => 'Aktif'],
-        ['nim' => '23003', 'nama' => 'Citra',  'prodi' => 'Informatika',      'status' => 'Aktif'],
-        ['nim' => '23004', 'nama' => 'Dewi',   'prodi' => 'Teknik Elektro',   'status' => 'Cuti'],
-        ['nim' => '23005', 'nama' => 'Eko',    'prodi' => 'Teknik Sipil',     'status' => 'Aktif'],
-        ['nim' => '23006', 'nama' => 'Fitri',  'prodi' => 'Informatika',      'status' => 'Cuti'],
-    ];
+    private $table = 'mahasiswa';
 
-    public function all()
+    // Mengambil semua data
+    public function get_all()
     {
-        return $this->data;
+        return $this->db->order_by('id', 'DESC')
+                        ->get($this->table)
+                        ->result();
     }
 
+    // Pencarian dan filter
+    public function all($keyword = '', $prodi = '')
+    {
+        if ($keyword !== '') {
+            $this->db->group_start();
+            $this->db->like('nim', $keyword);
+            $this->db->or_like('nama', $keyword);
+            $this->db->group_end();
+        }
+
+        if ($prodi !== '') {
+            $this->db->where('prodi', $prodi);
+        }
+
+        return $this->db->order_by('id', 'DESC')
+                        ->get($this->table)
+                        ->result();
+    }
+
+    // Mengambil data berdasarkan ID
+    public function get_by_id($id)
+    {
+        return $this->db
+                    ->where('id', $id)
+                    ->get($this->table)
+                    ->row();
+    }
+
+    // Menambah mahasiswa
+    public function tambah($data)
+    {
+        return $this->db->insert($this->table, $data);
+    }
+
+    // Update mahasiswa
+    public function update_data($id, $data)
+    {
+        return $this->db
+                    ->where('id', $id)
+                    ->update($this->table, $data);
+    }
+
+    // Menghapus mahasiswa
+    public function hapus($id)
+    {
+        return $this->db
+                    ->where('id', $id)
+                    ->delete($this->table);
+    }
+
+    // Menghitung jumlah mahasiswa
     public function total()
     {
-        return count($this->data);
+        return $this->db->count_all($this->table);
     }
 
+    // Menghitung jumlah program studi
     public function total_prodi()
     {
-        return count(array_unique(array_column($this->data, 'prodi')));
+        return $this->db->distinct()
+                        ->count_all_results($this->table);
     }
 }
